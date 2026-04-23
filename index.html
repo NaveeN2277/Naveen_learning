@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counter</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #f0f2f5;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .counter-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
+      padding: 48px 64px;
+      text-align: center;
+      min-width: 320px;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+
+    #count {
+      font-size: 5rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 36px;
+      transition: color 0.2s;
+      color: #1f2937;
+    }
+
+    #count.positive { color: #16a34a; }
+    #count.negative { color: #dc2626; }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 12px 24px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    button:active { transform: scale(0.95); }
+    button:hover { opacity: 0.88; }
+
+    #decrement { background: #fee2e2; color: #dc2626; }
+    #reset     { background: #f3f4f6; color: #374151; }
+    #increment { background: #dcfce7; color: #16a34a; }
+  </style>
+</head>
+<body>
+  <div class="counter-card">
+    <h1>Counter</h1>
+    <div id="count">0</div>
+    <div class="controls">
+      <button id="decrement">−</button>
+      <button id="reset">Reset</button>
+      <button id="increment">+</button>
+    </div>
+  </div>
+
+  <script>
+    let count = 0;
+
+    function render() {
+      const el = document.getElementById('count');
+      el.textContent = count;
+      el.className = count > 0 ? 'positive' : count < 0 ? 'negative' : '';
+    }
+
+    document.getElementById('increment').addEventListener('click', () => { count++; render(); });
+    document.getElementById('decrement').addEventListener('click', () => { count--; render(); });
+    document.getElementById('reset').addEventListener('click',     () => { count = 0; render(); });
+
+    render();
+  </script>
+</body>
+</html>
